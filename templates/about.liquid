@@ -3,22 +3,24 @@
   See assets/licenses/al-folio.txt.
 {% endcomment %}
 <div class="post about">
-  <header class="post-header">
-    <h1 class="post-title">{{ profile.name }}</h1>
-    {% if profile.subtitle %}<p class="desc">{{ profile.subtitle }}</p>{% endif %}
-  </header>
   <article>
-    <div class="biography">
+    <div class="about-intro{% if profile.image %} with-portrait{% endif %}">
+      <header class="post-header">
+        <h1 class="post-title">{{ profile.name }}</h1>
+        {% if profile.subtitle %}<p class="desc">{{ profile.subtitle }}</p>{% endif %}
+      </header>
       {% if profile.image %}
-        <figure class="profile"><img src="{{ profile.image }}" alt="{{ profile.alt }}"></figure>
+        <img class="profile-photo" src="{{ profile.image }}" alt="{{ profile.alt }}" width="600" height="840" decoding="async">
       {% endif %}
-      {% for paragraph in paragraphs %}
-        <p>{% for part in paragraph %}{% if part.href %}<a href="{{ part.href }}">{{ part.text }}</a>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
-      {% endfor %}
+      <div class="biography">
+        {% for paragraph in paragraphs %}
+          <p>{% for part in paragraph %}{% if part.href %}<a href="{{ part.href }}">{{ part.text }}</a>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
+        {% endfor %}
+      </div>
+      {% if socials.size > 0 %}
+        <div class="social">{% for link in socials %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+      {% endif %}
     </div>
-    {% if socials.size > 0 %}
-      <div class="social">{% for link in socials %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
-    {% endif %}
     {% if papers.size > 0 %}
       <section class="home-section home-papers" aria-labelledby="selected-publications">
         <h2 id="selected-publications"><a href="{{ publicationsHref }}">Selected publications</a></h2>

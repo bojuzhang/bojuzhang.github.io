@@ -16,6 +16,7 @@ const engine = new Liquid({
 // Only these local resources are included in the Pages artifact.
 const publicFiles = [
   'assets/favicon.svg',
+  'assets/images/boju-zhang.webp',
   'assets/styles.css',
   'assets/sections.css',
   'assets/theme.js',

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#8c186b"/><path d="m9 14 21 6v32L9 46z" fill="#fff"/><path d="m55 14-21 6v32l21-6z" fill="#f3cde9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Boju Zhang</title>
+  <rect width="32" height="32" rx="6" fill="#223750"/>
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M5.5 8.5h4.4c2.7 0 4.3 1.4 4.3 3.6s-1.7 3.8-4.3 3.8H5.5m0-7.4v15h4.8c2.9 0 4.6-1.5 4.6-3.8s-1.7-3.8-4.6-3.8H5.5"/>
+    <path d="M18.2 8.5h8.7l-8.7 15H27"/>
+  </g>
+</svg>
