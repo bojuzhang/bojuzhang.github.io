@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Liquid } from 'liquidjs';
-import { renderSection, renderPapers } from './sections.mjs';
+import { renderSection } from './sections.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const output = path.join(root, 'dist');
@@ -30,26 +30,22 @@ const publicFiles = [
 
 const sections = {
   about: 'About',
-  research: 'Research',
   publications: 'Publications',
   education: 'Education',
   experience: 'Experience',
   projects: 'Projects',
   news: 'News',
   contact: 'Contact',
-  awards: 'Honors & awards',
   service: 'Academic service'
 };
-const mainPages = ['about', 'research', 'publications', 'projects', 'experience', 'education'];
+const mainPages = ['about', 'publications', 'projects', 'experience', 'education'];
 const subtitles = {
-  research: 'Research interests and questions.',
   publications: 'Papers and preprints, organized by year.',
   education: 'Degrees and academic training.',
   experience: 'Research and teaching appointments.',
   projects: 'Selected software projects.',
   news: 'Recent academic updates.',
   contact: 'Correspondence and academic profiles.',
-  awards: 'Honors and distinctions.',
   service: 'Teaching, reviewing, and community service.'
 };
 const dir = key => key === 'about' ? '' : key + '/';
@@ -68,6 +64,7 @@ function visiblePages(data) {
     if (key === 'about') return true;
     if (data.sections[key] === false) return false;
     if (data.site.showPlaceholders) return true;
+    if (key === 'education') return data.education.length > 0 || data.awards.length > 0;
     if (key === 'contact') return english(data.contact) || data.profile.email ||
       english(data.profile.location) || Object.values(data.profile.links).some(Boolean);
     return data[key].length > 0;
@@ -88,16 +85,13 @@ function homeModel(ctx, pages, rawURL) {
   if (!paragraphs.length && site.showPlaceholders) {
     paragraphs.push([{text:'Biography forthcoming.'}]);
   }
+  const biographyLinks = new Set(paragraphs.flat().map(part => part.href));
   const socials = [
     ['Email', profile.email && 'mailto:' + profile.email],
     ['Google Scholar', profile.links.scholar], ['ORCID', profile.links.orcid], ['GitHub', profile.links.github],
     ['CV', profile.cv]
-  ].filter(([, href]) => href).map(([label, href]) => ({label, href:rawURL(href)}));
-  const papers = data.publications.filter(item => item.selected).slice(0,3);
-  const selected = pages.includes('publications') && (papers.length || site.showPlaceholders) ? {
-    title:'Selected publications', href:route('publications'),
-    html:papers.length ? renderPapers(papers,ctx,{featured:true}) : '', empty:'No selected publications yet.',
-  } : null;
+  ].filter(([, href]) => href).map(([label, href]) => ({label, href:rawURL(href)}))
+    .filter(link => !biographyLinks.has(link.href));
   const news = pages.includes('news') ? {
     title:'News', href:route('news'),
     empty:'No announcements yet.',
@@ -106,7 +100,7 @@ function homeModel(ctx, pages, rawURL) {
   return {
     profile: { name:english(profile.name) || 'bojuzhang', subtitle,
       image:rawURL(profile.photo), alt:english(profile.name) || 'Profile photo' },
-    paragraphs, socials, selected, news
+    paragraphs, socials, news
   };
 }
 
@@ -137,14 +131,14 @@ async function renderPage(data, key, pages) {
     content, title:pageTitle + ' · ' + brand, description,
     canonical:base && base + folder,
     prefix, brand, isHome:key === 'about', home:route('about'), menu,
-    footerMenu:items(['news','awards','service','contact']),
+    footerMenu:items(['news','service','contact']),
     year:new Date().getUTCFullYear(), updated:data.site.updated,
-    hasPapers:key === 'publications' || key === 'about',
+    hasPapers:key === 'publications',
   });
 }
 
 function validate(data) {
-  for (const key of ['about', 'research', 'news', 'publications', 'education', 'experience', 'projects', 'awards', 'service']) {
+  for (const key of ['about', 'news', 'publications', 'education', 'experience', 'projects', 'awards', 'service']) {
     if (!Array.isArray(data[key])) throw new Error(`data/site.json: "${key}" must be an array.`);
   }
   if (!data.profile || !data.site || !data.sections || !data.profile.links) throw new Error('Missing site, profile, profile.links, or sections configuration.');

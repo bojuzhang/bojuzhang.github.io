@@ -85,7 +85,7 @@ main { flex: 1 0 auto; }
 .desc, .post-description { margin-top: .5rem; }
 .post-description { font-size: .875rem; color: var(--muted); }
 .biography { display: flow-root; }
-.biography p, .about .paper-text p { max-width: 72ch; }
+.biography p { max-width: 72ch; }
 .biography p + p { margin-top: 1rem; }
 .location { color: var(--muted); }
 .profile { float: right; margin: 0 0 .75rem 1rem; max-width: min(30%, 11.25rem); }

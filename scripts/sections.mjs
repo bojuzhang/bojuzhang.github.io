@@ -1,10 +1,8 @@
 const emptyMessages = {
-  research: 'Research interests will appear here.',
   publications: 'No publications listed yet.',
   education: 'Education details will appear here.',
   experience: 'Research appointments will appear here.',
   projects: 'No projects listed yet.',
-  awards: 'No awards listed yet.',
   service: 'Academic service will appear here.',
   news: 'No updates yet.',
   contact: 'Contact details will appear here.'
@@ -25,18 +23,11 @@ function resources(links = [], ctx) {
     .join('');
 }
 
-function renderPaper(item, ctx, featured) {
+function renderPaper(item, ctx) {
   const title = item.url
     ? `<a href="${ctx.url(item.url)}">${ctx.txt(item.title)}</a>`
     : ctx.txt(item.title);
   const venue = [ctx.txt(item.venue), ctx.esc(item.year)].filter(Boolean).join(' · ');
-  if (featured && item.highlight) {
-    return `<article class="paper-record"><div class="paper-text">
-      <h3>${title}</h3>
-      <p class="paper-venue">${venue}</p>
-      ${paragraph(item.highlight, ctx)}
-    </div></article>`;
-  }
   const image = item.image ? `<img class="paper-image" alt="" src="${ctx.url(item.image)}" loading="lazy">` : '';
   const abstract = ctx.txt(item.description);
   const citation = item.bibtex ? `
@@ -61,9 +52,9 @@ function renderPaper(item, ctx, featured) {
   </article>`;
 }
 
-export function renderPapers(items, ctx, {featured = false} = {}) {
+function renderPapers(items, ctx) {
   if (!items.length) return empty('publications');
-  return `<div class="paper-list">${items.map(item => renderPaper(item, ctx, featured)).join('')}</div>`;
+  return `<div class="paper-list">${items.map(item => renderPaper(item, ctx)).join('')}</div>`;
 }
 
 function publications(ctx) {
@@ -98,7 +89,6 @@ function records(key, ctx) {
   const fields = {
     education: ['degree', 'institution'],
     experience: ['role', 'organization'],
-    awards: ['title', 'description'],
     service: ['title', 'description']
   };
   const [title, subtitle] = fields[key];
@@ -127,12 +117,16 @@ function news(ctx) {
     </article>`).join('');
 }
 
-function research(ctx) {
-  if (!ctx.data.research.length) return empty('research');
-  return ctx.data.research.map(item => `<article class="research-entry">
-    <h2>${ctx.txt(item.title)}</h2>${paragraph(item.description, ctx)}
-    ${item.links?.length ? `<div class="resource-row">${resources(item.links, ctx)}</div>` : ''}
-  </article>`).join('');
+function education(ctx) {
+  const { data, txt } = ctx;
+  if (!data.awards.length) return records('education', ctx);
+  const degrees = data.education.length ? records('education', ctx) : '';
+  const rows = data.awards.map(award => `<li class="archive-row">
+    <span class="archive-date">${txt(award.period)}</span><span>${txt(award.title)}</span>
+  </li>`).join('');
+  return `${degrees}<section class="education-honors" aria-labelledby="honors-and-awards">
+    <h2 id="honors-and-awards">Selected Honors and Awards</h2><ul>${rows}</ul>
+  </section>`;
 }
 
 function projects(ctx) {
@@ -171,14 +165,12 @@ function contact(ctx) {
 
 export function renderSection(key, ctx) {
   switch (key) {
-    case 'research': return research(ctx);
     case 'publications': return publications(ctx);
     case 'projects': return projects(ctx);
     case 'news': return news(ctx);
     case 'contact': return contact(ctx);
-    case 'education':
+    case 'education': return education(ctx);
     case 'experience':
-    case 'awards':
     case 'service': return records(key, ctx);
     default: throw new Error(`Unknown section: ${key}`);
   }

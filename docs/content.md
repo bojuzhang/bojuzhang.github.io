@@ -19,14 +19,14 @@ Edit `data/site.json` to change the public English pages. Use one entry per para
 
 | Array | Fields |
 | --- | --- |
-| `research` | `title`, `description`, optional `links` |
 | `news` | `date` (YYYY-MM-DD), `text`, optional `url`. Put recent updates first. |
-| `publications` | `title`, `authors`, `venue`, four-digit `year`. Use `url` for the paper title link, `highlight` for a short homepage description, and `description` for the archive summary. Other optional fields are `selected`, `image`, `links`, and `bibtex`. |
+| `publications` | `title`, `authors`, `venue`, four-digit `year`. Use `url` for the paper title link and `description` for the archive summary. Other optional fields are `selected`, `image`, `links`, and `bibtex`. |
 | `education` | `degree`, `institution`, `period`, optional `details` list |
 | `experience` | `role`, `organization`, `period`, optional `details` list |
 | `projects` | `title`, `description`, optional `tags`, `image`, and `links` |
-| `awards`, `service` | `title`, `description`, `period`, optional `details` list |
+| `awards` | `title`, `period`. Listed under Selected Honors and Awards on the Education page. |
+| `service` | `title`, `description`, `period`, optional `details` list |
 
-Use objects with `label` and `url` for resource links. The homepage features up to three publications marked `selected`. Set `site.showPlaceholders` to `false` to hide empty sections.
+Use objects with `label` and `url` for resource links. Set `site.showPlaceholders` to `false` to hide empty sections.
 
 Use HTTPS URLs for external resources. For a new public download or image, explicitly include its path in both the root `.gitignore` exceptions and the `publicFiles` list in `scripts/build.mjs`. Place only material intended for the public website in `data/site.json`.

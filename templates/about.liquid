@@ -31,11 +31,5 @@
         {% else %}<p class="empty-note">{{ news.empty }}</p>{% endif %}
       </section>
     {% endif %}
-    {% if selected %}
-      <section class="home-section" aria-labelledby="papers-heading">
-        <h2 id="papers-heading"><a href="{{ selected.href }}">{{ selected.title }}</a></h2>
-        {% if selected.html %}{{ selected.html | raw }}{% else %}<p class="empty-note">{{ selected.empty }}</p>{% endif %}
-      </section>
-    {% endif %}
   </article>
 </div>

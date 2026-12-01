@@ -1,7 +1,7 @@
 {
   "site": {
     "url": "https://bojuzhang.github.io",
-    "description": "Boju Zhang is a computer science undergraduate at Shanghai Jiao Tong University studying how language-model agents learn and work in teams.",
+    "description": "Academic homepage of Boju Zhang, an undergraduate in the ACM Honor Class at Shanghai Jiao Tong University with interests in AI agents and human–computer interaction.",
     "updated": "",
     "showPlaceholders": false
   },
@@ -21,30 +21,26 @@
   },
   "about": [
     [
-      "I study computer science in the ",
+      "I study Computer Science and Technology in the ",
       { "label": "ACM Honor Class", "url": "https://acm.sjtu.edu.cn/home" },
-      " at Zhiyuan College. At the ",
+      " at Zhiyuan College. Alongside my studies, I’ve been a teaching assistant for C++ Programming and Data Structures."
+    ],
+    [
+      "My interests include AI agents and human–computer interaction. At the ",
       { "label": "APEX Lab", "url": "https://apex.sjtu.edu.cn/" },
-      ", I work with ",
+      ", my advisors are ",
       { "label": "Assoc. Prof. Weiwen Liu", "url": "https://wwliu555.github.io/" },
       " and ",
       { "label": "Prof. Weinan Zhang", "url": "https://wnzhang.net/" },
       "."
     ],
-    "My research interests include AI agents and human–computer interaction. My current work on language-model agents asks which tasks give an agent room to learn and how to choose agents to work together on a new problem."
-  ],
-  "research": [
-    {
-      "title": "Choosing a team of language-model agents",
-      "description": "Which agents should work together on a given task? At APEX, we are exploring how to represent the task and evidence of each agent’s abilities in a mathematical model for choosing a team. We also want to understand how feedback from one task can improve later selections through online learning. The problem setting is still evolving."
-    },
-    {
-      "title": "Matching training tasks to an agent’s abilities",
-      "description": "The same task can be routine for one agent and out of reach for another. For the Complexity section of our ACE survey, I reviewed how researchers adjust what a task requires or what its environment lets an agent see and do. I also examined how an agent’s attempts can reveal when it is ready for a harder task.",
-      "links": [
-        { "label": "Read the survey", "url": "https://arxiv.org/html/2608.27260v1" }
-      ]
-    }
+    [
+      "My ",
+      { "label": "CV", "url": "cv/cv.pdf" },
+      " has more about my academic background. If our interests overlap, I’d be happy to ",
+      { "label": "hear from you by email", "url": "mailto:zhangboju@sjtu.edu.cn" },
+      "."
+    ]
   ],
   "publications": [
     {
@@ -54,7 +50,6 @@
       "year": 2026,
       "selected": true,
       "url": "https://arxiv.org/abs/2608.27260",
-      "highlight": "Our survey examines the accuracy, complexity, and diversity of training data for language-model agents. I reviewed how researchers identify tasks that stretch a particular agent’s abilities while remaining within its reach.",
       "description": "The survey examines how researchers construct environments, tasks, and examples of agents interacting with them, and how they check the resulting data. We organize these design choices around three dimensions. Accuracy asks whether an agent’s actions and reported success agree with what happened in the environment. Complexity asks whether a task is challenging but attainable for the agent being trained. Diversity asks which situations and strategies the data covers and where another example would add something new.",
       "links": [
         { "label": "Full text", "url": "https://arxiv.org/html/2608.27260v1" },
@@ -97,16 +92,18 @@
     }
   ],
   "news": [],
-  "awards": [],
+  "awards": [
+    { "period": "2024, 2025, 2026", "title": "Zhiyuan Honorary Scholarship" },
+    { "period": "2025", "title": "Outstanding Undergraduate Scholarship (Class A, top 1% at SJTU)" },
+    { "period": "2025", "title": "Gold medals at the ICPC Nanchang Invitational and the Shanghai Collegiate Programming Contest (SHCPC)" }
+  ],
   "service": [],
   "contact": "",
   "sections": {
-    "research": true,
     "publications": true,
     "projects": true,
     "education": true,
     "experience": true,
-    "awards": false,
     "service": false
   }
 }
