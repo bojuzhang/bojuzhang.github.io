@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A minimal, bilingual academic homepage for GitHub Pages.",
+  "description": "An English academic homepage for GitHub Pages.",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "dev": "node scripts/serve.mjs --watch",
     "build": "node scripts/build.mjs",
+    "build:cv": "cd cv && pdflatex -interaction=nonstopmode -halt-on-error cv.tex",
     "preview": "node scripts/serve.mjs"
   },
   "dependencies": {

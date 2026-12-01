@@ -1,18 +1,18 @@
 {
   "site": {
     "url": "https://bojuzhang.github.io",
-    "description": { "en": "", "zh": "" },
+    "description": "",
     "updated": "",
     "showPlaceholders": true
   },
   "profile": {
-    "name": { "en": "", "zh": "" },
-    "role": { "en": "", "zh": "" },
-    "affiliation": { "en": "", "zh": "" },
-    "location": { "en": "", "zh": "" },
+    "name": "",
+    "role": "",
+    "affiliation": "",
+    "location": "",
     "photo": "",
     "email": "",
-    "cv": "",
+    "cv": "cv/cv.pdf",
     "links": { "scholar": "", "github": "", "orcid": "" }
   },
   "about": [],
@@ -24,7 +24,7 @@
   "projects": [],
   "awards": [],
   "service": [],
-  "contact": { "en": "", "zh": "" },
+  "contact": "",
   "sections": {
     "research": true,
     "news": true,

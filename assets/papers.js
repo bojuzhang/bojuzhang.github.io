@@ -23,7 +23,6 @@ for (const archive of document.querySelectorAll('.publication-archive')) {
 }
 
 if (navigator.clipboard?.writeText) {
-  const chinese = document.documentElement.lang.startsWith('zh');
   for (const citation of document.querySelectorAll('.paper-citation')) {
     const button = citation.querySelector('button');
     const feedback = citation.querySelector('.copy-feedback');
@@ -31,9 +30,9 @@ if (navigator.clipboard?.writeText) {
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(citation.querySelector('code').textContent);
-        feedback.textContent = chinese ? '已复制' : 'Copied';
+        feedback.textContent = 'Copied';
       } catch {
-        feedback.textContent = chinese ? '请手动复制上方引文。' : 'Please copy the citation above.';
+        feedback.textContent = 'Please copy the citation above.';
       }
     });
     citation.addEventListener('toggle', () => { feedback.textContent = ''; });

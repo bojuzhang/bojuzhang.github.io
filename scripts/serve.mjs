@@ -61,8 +61,9 @@ if (watchMode) {
       if (queued) { queued = false; void rebuild(); }
     }
   }
-  for (const directory of ['templates', 'data', 'assets', 'assets/images', 'assets/files']) {
-    watchers.push(watch(path.join(root, directory), () => {
+  for (const directory of ['templates', 'data', 'assets', 'assets/images', 'assets/files', 'cv']) {
+    watchers.push(watch(path.join(root, directory), (_event, filename) => {
+      if (directory === 'cv' && filename && filename !== 'cv.pdf') return;
       clearTimeout(timer);
       timer = setTimeout(rebuild, 100);
     }));

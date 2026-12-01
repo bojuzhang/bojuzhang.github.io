@@ -75,7 +75,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: transparent; color: var(--ink); border: 0; text-decoration: none;
 }
 .tools a:hover, .tools button:hover { color: var(--accent); }
-.language-switch { font-size: .875rem; }
 .theme-icon { font-size: 1.18rem; line-height: 1; }
 .tools .menu-toggle { display: none; }
 .hamburger { width: 1.05rem; height: .7rem; border-block: 2px solid; }

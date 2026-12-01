@@ -1,17 +1,17 @@
 const emptyMessages = {
-  research: ['Research interests will appear here.', '研究方向待补充。'],
-  publications: ['No publications listed yet.', '暂无已收录的论文。'],
-  education: ['Education details will appear here.', '教育经历待补充。'],
-  experience: ['Research appointments will appear here.', '研究任职与工作经历待补充。'],
-  projects: ['No projects listed yet.', '暂无已收录的研究项目。'],
-  awards: ['No awards listed yet.', '荣誉奖励待补充。'],
-  service: ['Academic service will appear here.', '学术服务待补充。'],
-  news: ['No updates yet.', '暂无动态。'],
-  contact: ['Contact details will appear here.', '联系方式待补充。']
+  research: 'Research interests will appear here.',
+  publications: 'No publications listed yet.',
+  education: 'Education details will appear here.',
+  experience: 'Research appointments will appear here.',
+  projects: 'No projects listed yet.',
+  awards: 'No awards listed yet.',
+  service: 'Academic service will appear here.',
+  news: 'No updates yet.',
+  contact: 'Contact details will appear here.'
 };
 
-function empty(key, ctx) {
-  return `<p class="section-empty">${ctx.words(...emptyMessages[key])}</p>`;
+function empty(key) {
+  return `<p class="section-empty">${emptyMessages[key]}</p>`;
 }
 
 function paragraph(value, ctx, className = '') {
@@ -32,12 +32,12 @@ function renderPaper(item, ctx) {
     <details class="paper-citation">
       <summary>BibTeX</summary>
       <pre><code>${ctx.esc(item.bibtex)}</code></pre>
-      <button class="copy-citation resource" type="button" hidden>${ctx.words('Copy BibTeX', '复制 BibTeX')}</button>
+      <button class="copy-citation resource" type="button" hidden>Copy BibTeX</button>
       <span class="copy-feedback" aria-live="polite"></span>
     </details>` : '';
   const links = resources(item.links, ctx);
   const abstractDetails = abstract
-    ? `<details class="paper-abstract"><summary>${ctx.words('Abstract', '摘要')}</summary><p>${abstract}</p></details>`
+    ? `<details class="paper-abstract"><summary>Abstract</summary><p>${abstract}</p></details>`
     : '';
   return `<article class="paper-record" data-year="${ctx.esc(item.year)}" data-selected="${item.selected === true}">
     ${image}
@@ -51,13 +51,13 @@ function renderPaper(item, ctx) {
 }
 
 export function renderPapers(items, ctx) {
-  if (!items.length) return empty('publications', ctx);
+  if (!items.length) return empty('publications');
   return `<div class="paper-list">${items.map(item => renderPaper(item, ctx)).join('')}</div>`;
 }
 
 function publications(ctx) {
-  const { data, words, esc } = ctx;
-  if (!data.publications.length) return empty('publications', ctx);
+  const { data, esc } = ctx;
+  if (!data.publications.length) return empty('publications');
 
   const groups = new Map();
   for (const paper of data.publications) {
@@ -66,7 +66,7 @@ function publications(ctx) {
     groups.get(year).push(paper);
   }
   const years = [...groups.keys()].sort((a, b) => Number(b) - Number(a));
-  const filters = [['all', words('All papers', '全部论文')], ['selected', words('Selected', '代表论文')],
+  const filters = [['all', 'All papers'], ['selected', 'Selected'],
     ...years.map(year => [year, year])];
   const buttons = filters.map(([key, label]) =>
     `<button type="button" data-filter="${esc(key)}" aria-pressed="${key === 'all'}">${esc(label)}</button>`).join('');
@@ -76,9 +76,9 @@ function publications(ctx) {
       ${renderPapers(groups.get(year), ctx)}
     </section>`).join('');
   return `<div class="publication-archive">
-    <div class="paper-filters" role="group" aria-label="${words('Filter publications', '筛选论文')}" hidden>${buttons}</div>
+    <div class="paper-filters" role="group" aria-label="Filter publications" hidden>${buttons}</div>
     ${entries}
-    <p class="filter-empty section-empty" role="status" hidden>${words('No matching publications.', '没有符合条件的论文。')}</p>
+    <p class="filter-empty section-empty" role="status" hidden>No matching publications.</p>
   </div>`;
 }
 
@@ -91,7 +91,7 @@ function records(key, ctx) {
     service: ['title', 'description']
   };
   const [title, subtitle] = fields[key];
-  if (!data[key].length) return empty(key, ctx);
+  if (!data[key].length) return empty(key);
   return data[key].map(item => {
     const details = (item.details || []).map(txt).filter(Boolean);
     const primary = txt(item[title]) || txt(item[subtitle]);
@@ -108,7 +108,7 @@ function records(key, ctx) {
 
 function news(ctx) {
   const { data, esc, txt, url } = ctx;
-  if (!data.news.length) return empty('news', ctx);
+  if (!data.news.length) return empty('news');
   return data.news.map(item => `
     <article class="archive-row news-entry">
       <time class="archive-date" datetime="${esc(item.date)}">${esc(item.date)}</time>
@@ -117,14 +117,14 @@ function news(ctx) {
 }
 
 function research(ctx) {
-  if (!ctx.data.research.length) return empty('research', ctx);
+  if (!ctx.data.research.length) return empty('research');
   return ctx.data.research.map(item => `<article class="research-entry">
     <h2>${ctx.txt(item.title)}</h2>${paragraph(item.description, ctx)}
   </article>`).join('');
 }
 
 function projects(ctx) {
-  if (!ctx.data.projects.length) return empty('projects', ctx);
+  if (!ctx.data.projects.length) return empty('projects');
   const cards = ctx.data.projects.map(item => {
     const tags = (item.tags || []).map(ctx.txt).filter(Boolean);
     const links = resources(item.links, ctx);
@@ -142,17 +142,17 @@ function projects(ctx) {
 }
 
 function contact(ctx) {
-  const { data, words, txt, url, esc } = ctx;
+  const { data, txt, url, esc } = ctx;
   const { profile } = data;
   const rows = [];
-  if (profile.email) rows.push([words('Email', '邮箱'), `<a href="${url('mailto:' + profile.email)}">${esc(profile.email)}</a>`]);
-  if (txt(profile.location)) rows.push([words('Location', '地点'), txt(profile.location)]);
+  if (profile.email) rows.push(['Email', `<a href="${url('mailto:' + profile.email)}">${esc(profile.email)}</a>`]);
+  if (txt(profile.location)) rows.push(['Location', txt(profile.location)]);
   for (const [key, label] of [['scholar', 'Google Scholar'], ['github', 'GitHub'], ['orcid', 'ORCID']]) {
     const link = profile.links[key];
     if (link) rows.push([label, `<a href="${url(link)}">${esc(link)}</a>`]);
   }
   const intro = paragraph(data.contact, ctx, 'contact-intro');
-  if (!rows.length) return intro || empty('contact', ctx);
+  if (!rows.length) return intro || empty('contact');
   return `${intro}<dl class="contact-details">${rows.map(([label, value]) =>
     `<div class="archive-row"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
 }

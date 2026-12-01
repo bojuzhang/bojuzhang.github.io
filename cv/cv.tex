@@ -1,0 +1,167 @@
+% Build from the repository root with: npm run build:cv
+% Replace bracketed prompts, including the brackets, with your own information.
+% Duplicate dated entries as needed, listing the most recent first in each section.
+% Delete optional lines and entire sections that do not apply.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hmargin=16mm,vmargin=14mm,footskip=7mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage[bookmarks=false,pdfauthor={Boju Zhang},pdftitle={Boju Zhang - Academic CV}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{heading}{HTML}{203D50}
+\definecolor{rulegray}{HTML}{C2CDD2}
+\definecolor{linkblue}{HTML}{145CA3}
+\hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{plain}
+\raggedbottom
+\raggedright
+\urlstyle{same}
+
+\newlength{\cvindent}
+\setlength{\cvindent}{3.5mm}
+\newcommand{\cvmetastyle}{\fontsize{9}{10.8}\selectfont}
+\newcommand{\cvitemgap}{\par\addvspace{2pt}}
+\newenvironment{cvlist}[1][]{%
+  \begin{list}{#1}{%
+    \setlength{\leftmargin}{\cvindent}\setlength{\rightmargin}{0pt}%
+    \setlength{\labelsep}{1.6mm}\setlength{\labelwidth}{\dimexpr\cvindent-\labelsep\relax}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\itemsep}{1.5pt}}%
+}{\end{list}}
+\newenvironment{cvsection}[1]{%
+  \par\addvspace{6pt}%
+  {\fontsize{12}{13.5}\selectfont\sffamily\bfseries\color{heading}#1\hspace{0.8em}%
+   \textcolor{rulegray}{\leaders\hrule height 0.55ex depth -0.47ex\hfill}\kern0pt\par}%
+  \nobreak\vspace{2pt}\begin{cvlist}\item[]%
+}{\end{cvlist}}
+\newcommand{\cvbullet}{\textcolor{heading}{\textbullet}}
+\newcommand{\datedentry}[2]{%
+  \par\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}r@{}}
+    \textbf{#1} & {\cvmetastyle #2}
+  \end{tabularx}\par\nobreak
+}
+\begin{document}
+\fontsize{9.6}{11.2}\selectfont
+{\fontsize{25}{28}\selectfont\bfseries\color{heading}Boju Zhang\par}
+\cvitemgap
+{\cvmetastyle\href{mailto:zhangboju@sjtu.edu.cn}{zhangboju@sjtu.edu.cn} \enspace\textperiodcentered\enspace
+\href{https://bojuzhang.github.io}{bojuzhang.github.io} \enspace\textperiodcentered\enspace
+\href{https://github.com/bojuzhang}{GitHub} \enspace\textperiodcentered\enspace
+\href{https://scholar.google.com/citations?user=r0nHmoIAAAAJ}{Google Scholar}
+\enspace\textperiodcentered\enspace \mbox{Shanghai, China}\par}
+% For summer applications, add your available dates here if requested.
+
+\begin{cvsection}{Education}
+\datedentry{Shanghai Jiao Tong University}{Aug 2024 -- Present}
+Bachelor's degree in Computer Science and Technology (in progress), School of Computer Science\par
+\href{https://acm.sjtu.edu.cn/home}{ACM Honor Class}, Zhiyuan College\par
+\cvitemgap
+GPA 3.84/4.30 \enspace\textperiodcentered\enspace Weighted average 89.01/100
+\enspace\textperiodcentered\enspace Cohort rank 13/26
+\enspace\textperiodcentered\enspace 108 credits earned\par
+\cvitemgap
+\begin{cvlist}[\cvbullet]
+\item \textbf{Selected coursework} \textit{(out of 100)}\par
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+Programming Practicum (99) & Large Language Models (95) \\
+Algorithm Design and Analysis (95) & Operating Systems Project (95) \\
+Research in Problem Solving I (95) & Mathematical Logic (94) \\
+Data Structures (93) & Honors Linear Algebra (93)
+\end{tabularx}\par
+\item \textbf{Teaching assistantships} \enspace Data Structures (Spring 2026) and C++ Programming (Fall 2025).
+\item \textbf{Class representative} \enspace Student Life (2025--2026) and Arts and Sports (2024--2025).
+\end{cvlist}
+\end{cvsection}
+
+\begin{cvsection}{Research Interests}
+AI agents and human--computer interaction.
+\end{cvsection}
+
+\begin{cvsection}{Research Experience}
+\datedentry{\href{https://apex.sjtu.edu.cn/}{APEX Lab}, Shanghai Jiao Tong University \textnormal{--- Undergraduate Researcher}}{June 2026 -- Present}
+\textit{Research advisors} \enspace \href{https://wwliu555.github.io/}{Assoc.\ Prof.\ Weiwen Liu} and
+\href{https://wnzhang.net/}{Prof.\ Weinan Zhang}\par
+\cvitemgap
+\begin{cvlist}[\cvbullet]
+\item \textbf{Team selection for language-model agents} \textit{(ongoing)}\par
+We study how mathematical models can guide team selection using quantitative signals about a task
+and its candidate agents. Examples include features derived from the question and measures of how
+agents perform on probes. The setting is provisional, and we are exploring which signals to use and
+how to combine them. We also ask how online learning from feedback across tasks affects overall
+system performance.\par
+\item \hyperlink{ace-preprint}{\textbf{What Makes Good Agentic Data?}} \textit{--- Complexity section of the ACE survey}\par
+For the ACE survey's \textit{Complexity} section, I reviewed how to keep tasks challenging but attainable for a given agent. I organized
+prior work around what a task requires and what its environment lets the agent observe and do.
+I examined how researchers use the agent's interaction traces to judge when to raise or lower
+the difficulty.\par
+\end{cvlist}
+\end{cvsection}
+
+\begin{cvsection}{Preprints}
+\hypertarget{ace-preprint}{\href{https://arxiv.org/abs/2608.27260}{\textbf{What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents}}}\par
+X. Zeng, Z. Xu, \textbf{B. Zhang}, Y. Wu, L. Wang, J. Lin, L. Li, Y. Wang, L. Shang, X. Jiang,
+W. Zhang, Y. Yu, Q. Liu, and W. Liu.\quad
+\href{https://arxiv.org/abs/2608.27260}{arXiv:2608.27260}, August 2026.\par
+\cvitemgap
+\begin{cvlist}[\cvbullet]
+\item We use the three dimensions of ACE to examine how to design training data for language-model agents.
+\textit{Accuracy} asks whether a task is feasible in its environment, whether actions have the recorded
+effects, and whether the success label reflects the outcome.
+Among valid examples, \textit{Complexity}
+asks which tasks fall within a learnable range of difficulty for a particular agent and how that
+range shifts as its capabilities grow.
+\textit{Diversity} asks which environments, goals, and solution strategies the dataset covers and
+where new examples would extend coverage or repeat familiar behaviors.\par
+\end{cvlist}
+\end{cvsection}
+
+\begin{cvsection}{Selected Project}
+\datedentry{\href{https://github.com/bojuzhang/RCompiler}{RCompiler} \textnormal{--- compiling a subset of Rust to LLVM IR}}{2025}
+\begin{cvlist}[\cvbullet]
+\item My C++ implementation spans lexical analysis through LLVM IR generation.
+The \textit{lexer} converts source text into tokens,
+choosing the longest match when token patterns overlap.
+The \textit{parser} builds an abstract syntax tree
+for declarations, statements, and expressions, using operator precedence to group expressions.
+The \textit{semantic checker} resolves names within their scopes and checks types and control flow.
+The \textit{IR generator} uses the checked tree and its type information to translate functions,
+computations, and branches into LLVM intermediate representation.\par
+\end{cvlist}
+\end{cvsection}
+
+\begin{cvsection}{Skills}
+\begin{tabularx}{\linewidth}{@{}>{\itshape}l@{\hspace{1em}}>{\raggedright\arraybackslash}X@{}}
+Programming and tools & Python, C++, Rust, PyTorch, NumPy, Git, Docker, shell scripting (Bash) \\
+Research methods & Quantitative modeling, AI agent benchmarking, controlled experiments, literature synthesis \\
+Machine learning & Neural network training and evaluation, reinforcement learning \\
+Algorithms and systems & Algorithms and data structures, compiler construction, systems programming
+\end{tabularx}\par
+\end{cvsection}
+
+\begin{cvsection}{Honors and Awards}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+  Zhiyuan Honorary Scholarship & 2024, 2025, 2026 \\
+  Outstanding Undergraduate Scholarship (Class A, Top 1\% in SJTU) & 2025 \\
+  First-Class Cybersecurity Scholarship & 2025 \\[2pt]
+  Gold Medal, ICPC Nanchang Invitational & 2025 \\
+  Gold Medal, Shanghai Collegiate Programming Contest (SHCPC) & 2025 \\
+  Silver Medal, ICPC Asia Chengdu Regional & 2024 \\
+  Bronze Medal, ICPC Asia Kunming Regional & 2024
+\end{tabularx}\par
+% The two 2025 gold medals were supplied by the applicant.
+\cvitemgap
+{\cvmetastyle \textit{ICPC advisor} \enspace \href{https://apex.sjtu.edu.cn/members/yyu}{Prof.\ Yong Yu}\par}
+\end{cvsection}
+
+% Optional sections to fill in later:
+% \begin{cvsection}{Presentations}
+% [Authors]. [Title]. [Venue or event], [year]. [Status and DOI or link.]\par
+% \end{cvsection}
+\end{document}
