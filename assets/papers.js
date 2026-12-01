@@ -1,5 +1,5 @@
-for (const archive of document.querySelectorAll('.publication-archive')) {
-  const controls = archive.querySelector('.paper-filters');
+for (const controls of document.querySelectorAll('.publication-archive .paper-filters')) {
+  const archive = controls.closest('.publication-archive');
   controls.hidden = false;
   controls.addEventListener('click', event => {
     const selected = event.target.closest('[data-filter]');

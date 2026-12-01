@@ -12,9 +12,13 @@
       {% if profile.image %}
         <figure class="profile"><img src="{{ profile.image }}" alt="{{ profile.alt }}"></figure>
       {% endif %}
-      {% if profile.location %}<p class="location">{{ profile.location }}</p>{% endif %}
-      {% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      {% for paragraph in paragraphs %}
+        <p>{% for part in paragraph %}{% if part.href %}<a href="{{ part.href }}">{{ part.text }}</a>{% else %}{{ part.text }}{% endif %}{% endfor %}</p>
+      {% endfor %}
     </div>
+    {% if socials.size > 0 %}
+      <div class="social">{% for link in socials %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
+    {% endif %}
     {% if news %}
       <section class="home-section" aria-labelledby="news-heading">
         <h2 id="news-heading"><a href="{{ news.href }}">{{ news.title }}</a></h2>
@@ -32,9 +36,6 @@
         <h2 id="papers-heading"><a href="{{ selected.href }}">{{ selected.title }}</a></h2>
         {% if selected.html %}{{ selected.html | raw }}{% else %}<p class="empty-note">{{ selected.empty }}</p>{% endif %}
       </section>
-    {% endif %}
-    {% if socials.size > 0 %}
-      <div class="social">{% for link in socials %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}</div>
     {% endif %}
   </article>
 </div>

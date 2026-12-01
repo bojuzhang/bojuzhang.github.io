@@ -1,6 +1,6 @@
 # Editing the homepage
 
-Edit `data/site.json` to change the public English pages. Use plain English strings for text and one entry per paragraph in `about`. Existing records with an `en` field also work. All text is rendered as plain text.
+Edit `data/site.json` to change the public English pages. Use one entry per paragraph in `about`. A paragraph may be a plain English string or an array mixing strings with `{ "label": "...", "url": "..." }` links. Existing text records with an `en` field also work.
 
 ## Site and profile
 
@@ -19,9 +19,9 @@ Edit `data/site.json` to change the public English pages. Use plain English stri
 
 | Array | Fields |
 | --- | --- |
-| `research` | `title`, `description` |
+| `research` | `title`, `description`, optional `links` |
 | `news` | `date` (YYYY-MM-DD), `text`, optional `url`. Put recent updates first. |
-| `publications` | `title`, `authors`, `venue`, four-digit `year`. Optional fields are `selected`, `description`, `image`, `links`, and `bibtex`. |
+| `publications` | `title`, `authors`, `venue`, four-digit `year`. Use `url` for the paper title link, `highlight` for a short homepage description, and `description` for the archive summary. Other optional fields are `selected`, `image`, `links`, and `bibtex`. |
 | `education` | `degree`, `institution`, `period`, optional `details` list |
 | `experience` | `role`, `organization`, `period`, optional `details` list |
 | `projects` | `title`, `description`, optional `tags`, `image`, and `links` |

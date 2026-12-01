@@ -1,37 +1,111 @@
 {
   "site": {
     "url": "https://bojuzhang.github.io",
-    "description": "",
+    "description": "Boju Zhang is a computer science undergraduate at Shanghai Jiao Tong University studying how language-model agents learn and work in teams.",
     "updated": "",
-    "showPlaceholders": true
+    "showPlaceholders": false
   },
   "profile": {
-    "name": "",
-    "role": "",
-    "affiliation": "",
-    "location": "",
+    "name": "Boju Zhang",
+    "role": "Computer Science Undergraduate",
+    "affiliation": "Shanghai Jiao Tong University",
+    "location": "Shanghai, China",
     "photo": "",
-    "email": "",
+    "email": "zhangboju@sjtu.edu.cn",
     "cv": "cv/cv.pdf",
-    "links": { "scholar": "", "github": "", "orcid": "" }
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=r0nHmoIAAAAJ",
+      "github": "https://github.com/bojuzhang",
+      "orcid": ""
+    }
   },
-  "about": [],
-  "research": [],
+  "about": [
+    [
+      "I study computer science in the ",
+      { "label": "ACM Honor Class", "url": "https://acm.sjtu.edu.cn/home" },
+      " at Zhiyuan College. At the ",
+      { "label": "APEX Lab", "url": "https://apex.sjtu.edu.cn/" },
+      ", I work with ",
+      { "label": "Assoc. Prof. Weiwen Liu", "url": "https://wwliu555.github.io/" },
+      " and ",
+      { "label": "Prof. Weinan Zhang", "url": "https://wnzhang.net/" },
+      "."
+    ],
+    "My research interests include AI agents and human–computer interaction. My current work on language-model agents asks which tasks give an agent room to learn and how to choose agents to work together on a new problem."
+  ],
+  "research": [
+    {
+      "title": "Choosing a team of language-model agents",
+      "description": "Which agents should work together on a given task? At APEX, we are exploring how to represent the task and evidence of each agent’s abilities in a mathematical model for choosing a team. We also want to understand how feedback from one task can improve later selections through online learning. The problem setting is still evolving."
+    },
+    {
+      "title": "Matching training tasks to an agent’s abilities",
+      "description": "The same task can be routine for one agent and out of reach for another. For the Complexity section of our ACE survey, I reviewed how researchers adjust what a task requires or what its environment lets an agent see and do. I also examined how an agent’s attempts can reveal when it is ready for a harder task.",
+      "links": [
+        { "label": "Read the survey", "url": "https://arxiv.org/html/2608.27260v1" }
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "title": "What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents",
+      "authors": "Xingshan Zeng, Zishan Xu, Boju Zhang, Yuzhou Wu, Lingzhi Wang, Jianghao Lin, Liangyou Li, Yasheng Wang, Lifeng Shang, Xin Jiang, Weinan Zhang, Yong Yu, Qun Liu, and Weiwen Liu",
+      "venue": "arXiv preprint 2608.27260",
+      "year": 2026,
+      "selected": true,
+      "url": "https://arxiv.org/abs/2608.27260",
+      "highlight": "Our survey examines the accuracy, complexity, and diversity of training data for language-model agents. I reviewed how researchers identify tasks that stretch a particular agent’s abilities while remaining within its reach.",
+      "description": "The survey examines how researchers construct environments, tasks, and examples of agents interacting with them, and how they check the resulting data. We organize these design choices around three dimensions. Accuracy asks whether an agent’s actions and reported success agree with what happened in the environment. Complexity asks whether a task is challenging but attainable for the agent being trained. Diversity asks which situations and strategies the data covers and where another example would add something new.",
+      "links": [
+        { "label": "Full text", "url": "https://arxiv.org/html/2608.27260v1" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2608.27260" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "RCompiler",
+      "description": "I built a C++ compiler for a subset of Rust. It tokenizes the source and parses it into a syntax tree, then checks what each name refers to and whether expressions and control flow are valid. Those checks supply the information needed to translate the program into LLVM IR.",
+      "tags": ["Compilers", "C++", "LLVM IR"],
+      "links": [{ "label": "Source code", "url": "https://github.com/bojuzhang/RCompiler" }]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor’s degree in Computer Science and Technology (in progress)",
+      "institution": "Shanghai Jiao Tong University",
+      "period": "Aug 2024 – present",
+      "details": ["ACM Honor Class, Zhiyuan College"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Undergraduate researcher",
+      "organization": "APEX Lab, Shanghai Jiao Tong University",
+      "period": "June 2026 – present",
+      "details": ["Advised by Assoc. Prof. Weiwen Liu and Prof. Weinan Zhang."]
+    },
+    {
+      "role": "Teaching assistant, Data Structures",
+      "organization": "Shanghai Jiao Tong University",
+      "period": "Spring 2026"
+    },
+    {
+      "role": "Teaching assistant, C++ Programming",
+      "organization": "Shanghai Jiao Tong University",
+      "period": "Fall 2025"
+    }
+  ],
   "news": [],
-  "publications": [],
-  "education": [],
-  "experience": [],
-  "projects": [],
   "awards": [],
   "service": [],
   "contact": "",
   "sections": {
     "research": true,
-    "news": true,
     "publications": true,
+    "projects": true,
     "education": true,
     "experience": true,
-    "projects": true,
     "awards": false,
     "service": false
   }

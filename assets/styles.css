@@ -85,6 +85,7 @@ main { flex: 1 0 auto; }
 .desc, .post-description { margin-top: .5rem; }
 .post-description { font-size: .875rem; color: var(--muted); }
 .biography { display: flow-root; }
+.biography p, .about .paper-text p { max-width: 72ch; }
 .biography p + p { margin-top: 1rem; }
 .location { color: var(--muted); }
 .profile { float: right; margin: 0 0 .75rem 1rem; max-width: min(30%, 11.25rem); }
@@ -99,7 +100,7 @@ main { flex: 1 0 auto; }
 .news-summary { list-style: none; padding: 0; margin: 0; }
 .news-summary li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding-block: .25rem; }
 .news-summary time { font-variant-numeric: tabular-nums; }
-.social { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; margin-top: 2rem; }
+.social { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
 .site-footer { background: var(--footer-bg); color: var(--footer-ink); font-size: .8125rem; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; padding-block: .6rem; }
 .colophon, .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; }

@@ -40,13 +40,13 @@ const sections = {
   awards: 'Honors & awards',
   service: 'Academic service'
 };
-const mainPages = ['about', 'research', 'publications', 'education', 'experience', 'projects'];
+const mainPages = ['about', 'research', 'publications', 'projects', 'experience', 'education'];
 const subtitles = {
   research: 'Research interests and questions.',
   publications: 'Papers and preprints, organized by year.',
   education: 'Degrees and academic training.',
-  experience: 'Research appointments and professional experience.',
-  projects: 'Research projects and their accompanying materials.',
+  experience: 'Research and teaching appointments.',
+  projects: 'Selected software projects.',
   news: 'Recent academic updates.',
   contact: 'Correspondence and academic profiles.',
   awards: 'Honors and distinctions.',
@@ -78,9 +78,15 @@ function homeModel(ctx, pages, rawURL) {
   const { data, route } = ctx;
   const { profile, site } = data;
   const subtitle = [english(profile.role), english(profile.affiliation)].filter(Boolean).join(' · ');
-  const paragraphs = data.about.map(english).filter(Boolean);
+  const paragraphs = data.about.map(paragraph => {
+    const parts = Array.isArray(paragraph) ? paragraph : [paragraph];
+    return parts.map(part => part?.url
+      ? {text:english(part.label), href:rawURL(part.url)}
+      : {text:english(part)}
+    ).filter(part => part.text);
+  }).filter(paragraph => paragraph.length);
   if (!paragraphs.length && site.showPlaceholders) {
-    paragraphs.push('Biography forthcoming.');
+    paragraphs.push([{text:'Biography forthcoming.'}]);
   }
   const socials = [
     ['Email', profile.email && 'mailto:' + profile.email],
@@ -90,7 +96,7 @@ function homeModel(ctx, pages, rawURL) {
   const papers = data.publications.filter(item => item.selected).slice(0,3);
   const selected = pages.includes('publications') && (papers.length || site.showPlaceholders) ? {
     title:'Selected publications', href:route('publications'),
-    html:papers.length ? renderPapers(papers,ctx) : '', empty:'No selected publications yet.',
+    html:papers.length ? renderPapers(papers,ctx,{featured:true}) : '', empty:'No selected publications yet.',
   } : null;
   const news = pages.includes('news') ? {
     title:'News', href:route('news'),
@@ -98,7 +104,7 @@ function homeModel(ctx, pages, rawURL) {
     items:data.news.slice(0,3).map(item => ({date:item.date, text:english(item.text), href:rawURL(item.url)}))
   } : null;
   return {
-    profile: { name:english(profile.name) || 'bojuzhang', subtitle, location:english(profile.location),
+    profile: { name:english(profile.name) || 'bojuzhang', subtitle,
       image:rawURL(profile.photo), alt:english(profile.name) || 'Profile photo' },
     paragraphs, socials, selected, news
   };
@@ -125,10 +131,12 @@ async function renderPage(data, key, pages) {
       content:renderSection(key, ctx)
     });
   const base = data.site.url && data.site.url.replace(/\/$/, '') + '/';
+  const menu = items(mainPages);
+  if (data.profile.cv) menu.push({label:'CV', href:rawURL(data.profile.cv)});
   return engine.renderFile('layout', {
     content, title:pageTitle + ' · ' + brand, description,
     canonical:base && base + folder,
-    prefix, brand, isHome:key === 'about', home:route('about'), menu:items(mainPages),
+    prefix, brand, isHome:key === 'about', home:route('about'), menu,
     footerMenu:items(['news','awards','service','contact']),
     year:new Date().getUTCFullYear(), updated:data.site.updated,
     hasPapers:key === 'publications' || key === 'about',

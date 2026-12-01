@@ -25,7 +25,18 @@ function resources(links = [], ctx) {
     .join('');
 }
 
-function renderPaper(item, ctx) {
+function renderPaper(item, ctx, featured) {
+  const title = item.url
+    ? `<a href="${ctx.url(item.url)}">${ctx.txt(item.title)}</a>`
+    : ctx.txt(item.title);
+  const venue = [ctx.txt(item.venue), ctx.esc(item.year)].filter(Boolean).join(' · ');
+  if (featured && item.highlight) {
+    return `<article class="paper-record"><div class="paper-text">
+      <h3>${title}</h3>
+      <p class="paper-venue">${venue}</p>
+      ${paragraph(item.highlight, ctx)}
+    </div></article>`;
+  }
   const image = item.image ? `<img class="paper-image" alt="" src="${ctx.url(item.image)}" loading="lazy">` : '';
   const abstract = ctx.txt(item.description);
   const citation = item.bibtex ? `
@@ -37,22 +48,22 @@ function renderPaper(item, ctx) {
     </details>` : '';
   const links = resources(item.links, ctx);
   const abstractDetails = abstract
-    ? `<details class="paper-abstract"><summary>Abstract</summary><p>${abstract}</p></details>`
+    ? `<details class="paper-abstract"><summary>Summary</summary><p>${abstract}</p></details>`
     : '';
   return `<article class="paper-record" data-year="${ctx.esc(item.year)}" data-selected="${item.selected === true}">
     ${image}
     <div class="paper-text">
-      <h3>${ctx.txt(item.title)}</h3>
+      <h3>${title}</h3>
       ${paragraph(item.authors, ctx, 'paper-authors')}
-      <p class="paper-venue">${[ctx.txt(item.venue), ctx.esc(item.year)].filter(Boolean).join(' · ')}</p>
+      <p class="paper-venue">${venue}</p>
       ${abstract || links || citation ? `<div class="paper-controls">${abstractDetails}${links}${citation}</div>` : ''}
     </div>
   </article>`;
 }
 
-export function renderPapers(items, ctx) {
+export function renderPapers(items, ctx, {featured = false} = {}) {
   if (!items.length) return empty('publications');
-  return `<div class="paper-list">${items.map(item => renderPaper(item, ctx)).join('')}</div>`;
+  return `<div class="paper-list">${items.map(item => renderPaper(item, ctx, featured)).join('')}</div>`;
 }
 
 function publications(ctx) {
@@ -76,7 +87,7 @@ function publications(ctx) {
       ${renderPapers(groups.get(year), ctx)}
     </section>`).join('');
   return `<div class="publication-archive">
-    <div class="paper-filters" role="group" aria-label="Filter publications" hidden>${buttons}</div>
+    ${data.publications.length > 1 ? `<div class="paper-filters" role="group" aria-label="Filter publications" hidden>${buttons}</div>` : ''}
     ${entries}
     <p class="filter-empty section-empty" role="status" hidden>No matching publications.</p>
   </div>`;
@@ -120,6 +131,7 @@ function research(ctx) {
   if (!ctx.data.research.length) return empty('research');
   return ctx.data.research.map(item => `<article class="research-entry">
     <h2>${ctx.txt(item.title)}</h2>${paragraph(item.description, ctx)}
+    ${item.links?.length ? `<div class="resource-row">${resources(item.links, ctx)}</div>` : ''}
   </article>`).join('');
 }
 
