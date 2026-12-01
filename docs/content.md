@@ -20,11 +20,11 @@ Edit `data/site.json` to change the public English pages. Use one entry per para
 | Array | Fields |
 | --- | --- |
 | `news` | `date` (YYYY-MM-DD), `text`, optional `url`. Put recent updates first. |
-| `publications` | `title`, `authors`, `venue`, four-digit `year`. Use `url` for the paper title link and `description` for the archive summary. Other optional fields are `selected`, `image`, `links`, and `bibtex`. |
+| `publications` | `title`, `authors`, `venue`, four-digit `year`. Use `url` for the paper title link and `description` for the archive summary. Set `selected` to feature a paper on the homepage with an optional short `highlight`. Other optional fields are `image`, `links`, and `bibtex`. |
 | `education` | `degree`, `institution`, `period`, optional `details` list |
-| `experience` | `role`, `organization`, `period`, optional `details` list |
+| `experience` | `role`, `organization`, `period`, optional `details` list. Include `course` for a teaching assistantship to list it on the homepage. |
 | `projects` | `title`, `description`, optional `tags`, `image`, and `links` |
-| `awards` | `title`, `period`. Listed under Selected Honors and Awards on the Education page. |
+| `awards` | `title`, `period`. Listed on the Education page. Set `selected` to also show an award on the homepage. |
 | `service` | `title`, `description`, `period`, optional `details` list |
 
 Use objects with `label` and `url` for resource links. Set `site.showPlaceholders` to `false` to hide empty sections.

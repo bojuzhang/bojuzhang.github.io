@@ -92,6 +92,20 @@ function homeModel(ctx, pages, rawURL) {
     ['CV', profile.cv]
   ].filter(([, href]) => href).map(([label, href]) => ({label, href:rawURL(href)}))
     .filter(link => !biographyLinks.has(link.href));
+  const papers = pages.includes('publications') ? data.publications.filter(item => item.selected).slice(0, 3).map(item => ({
+    title: english(item.title),
+    href: rawURL(item.url) || route('publications'),
+    citation: [english(item.venue), item.year].filter(Boolean).join(' · '),
+    highlight: english(item.highlight)
+  })) : [];
+  const teaching = data.experience.filter(item => english(item.course));
+  const honors = data.awards.filter(item => item.selected);
+  const summaries = [
+    {page:'experience', heading:'Teaching assistantships', href:route('experience'),
+      entries:teaching.map(item => ({title:english(item.course), period:english(item.period)}))},
+    {page:'education', heading:'Selected honors', href:route('education') + '#honors-and-awards',
+      entries:honors.map(item => ({title:english(item.title), period:english(item.period)}))}
+  ].filter(group => pages.includes(group.page) && group.entries.length);
   const news = pages.includes('news') ? {
     title:'News', href:route('news'),
     empty:'No announcements yet.',
@@ -100,7 +114,7 @@ function homeModel(ctx, pages, rawURL) {
   return {
     profile: { name:english(profile.name) || 'bojuzhang', subtitle,
       image:rawURL(profile.photo), alt:english(profile.name) || 'Profile photo' },
-    paragraphs, socials, news
+    paragraphs, socials, papers, publicationsHref:route('publications'), summaries, news
   };
 }
 

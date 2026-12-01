@@ -95,7 +95,8 @@ function records(key, ctx) {
   if (!data[key].length) return empty(key);
   return data[key].map(item => {
     const details = (item.details || []).map(txt).filter(Boolean);
-    const primary = txt(item[title]) || txt(item[subtitle]);
+    const course = key === 'experience' ? txt(item.course) : '';
+    const primary = [txt(item[title]), course].filter(Boolean).join(', ') || txt(item[subtitle]);
     return `<article class="archive-row">
       <div class="archive-date">${txt(item.period)}</div>
       <div class="archive-body">
