@@ -1,7 +1,7 @@
 {
   "site": {
     "url": "https://bojuzhang.github.io",
-    "description": "Academic homepage of Boju Zhang, an undergraduate in the ACM Honor Class at Shanghai Jiao Tong University with interests in AI agents and human–computer interaction.",
+    "description": "Academic homepage of Boju Zhang, an undergraduate in the ACM Honor Class at Shanghai Jiao Tong University. Research interests include AI agents, human–computer interaction and human-centered AI, and AI for science (especially the social sciences).",
     "updated": "",
     "showPlaceholders": false
   },
@@ -26,7 +26,7 @@
       " at Zhiyuan College."
     ],
     [
-      "My interests include AI agents and human–computer interaction. At the ",
+      "My interests include AI agents, human–computer interaction and human-centered AI, and AI for science (especially the social sciences). At the ",
       { "label": "APEX Lab", "url": "https://apex.sjtu.edu.cn/" },
       ", my advisors are ",
       { "label": "Assoc. Prof. Weiwen Liu", "url": "https://wwliu555.github.io/" },
@@ -61,7 +61,7 @@
   "projects": [
     {
       "title": "RCompiler",
-      "description": "I built a C++ compiler for a subset of Rust. It tokenizes the source and parses it into a syntax tree, then checks what each name refers to and whether expressions and control flow are valid. Those checks supply the information needed to translate the program into LLVM IR.",
+      "description": "I built a C++ compiler for Rx, a simplified Rust dialect, and wrote the lexer and parser without third-party parsing libraries or code generators. Four passes over the syntax tree collect symbols, evaluate constants, analyze control flow, and check types. The compiler uses the resulting scope and type information to emit LLVM IR that Clang can compile and link with the Rx runtime.",
       "tags": ["Compilers", "C++", "LLVM IR"],
       "links": [{ "label": "Source code", "url": "https://github.com/bojuzhang/RCompiler" }]
     }
